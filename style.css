@@ -1,0 +1,173 @@
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* work-sans-regular - latin */
+@font-face {
+  font-display: swap;
+  /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: url('./assets/fonts/static/WorkSans-Regular.ttf') format('truetype');
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* work-sans-600 - latin */
+@font-face {
+  font-display: swap;
+  /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 600;
+  src: url('./assets/fonts/static/WorkSans-SemiBold.ttf') format('truetype');
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* work-sans-700 - latin */
+@font-face {
+  font-display: swap;
+  /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 700;
+  src: url('./assets/fonts/static/WorkSans-Bold.ttf') format('truetype');
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+:root {
+  /* Colors */
+  --purple-shade: hsl(292, 42%, 14%);
+  --purple-base: hsl(292, 16%, 49%);
+  --purple-tint: hsl(275, 100%, 97%);
+
+  --violet: #AD28EB;
+  --white: #FFFFFF;
+  --black: #000;
+
+  /* Typography */
+  --font-primary: 'Work Sans', sans-serif;
+
+  /* Font weight */
+  --fw-700: 700;
+  --fw-600: 600;
+  --fw-400: 400;
+
+  /* Font size */
+  --fs-xl: 3.5rem;
+  --fs-md: 1.125rem;
+  --fs-sm: 1rem;
+
+  /* Line height */
+  --lh-lg: 66px;
+  --lh-md: 24px;
+  --lh-sm: 21px;
+
+  /* Spacing */
+  --spacing-100: 8px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
+}
+
+/* Element Level styling */
+body {
+  font-family: var(--font-primary);
+  background-color: var(--purple-tint);
+  background-image: url('./assets/images/background-pattern-mobile.svg');
+  background-position: top left;
+  background-repeat: no-repeat;
+  background-size: 100%;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+
+/* Styling */
+.faq-container {
+  width: min(100% - 3rem, 37.5rem);
+  margin-inline: auto;
+  padding: var(--spacing-300);
+  background-color: var(--white);
+  border-radius: 1rem;
+}
+
+.faq-header {
+  color: var(--purple-shade);
+  font-size: 2rem;
+  font-size: clamp(2rem, 0.9285714285714286rem + 5.357142857142857vw, 3.5rem);
+  line-height: var(--lh-lg);
+  margin-bottom: var(--spacing-300);
+  display: flex;
+
+  img {
+    vertical-align: middle;
+    margin-right: var(--spacing-300);
+  }
+}
+
+.divider {
+  margin-block: var(--spacing-300);
+  display: block;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid var(--purple-tint);
+  padding: 0;
+}
+
+button[type="button"] {
+  width: 100%;
+  display: flex;
+  gap: var(--spacing-300);
+  align-items: center;
+  justify-content: space-between;
+  border: none;
+  background-color: transparent;
+  font-size: 1rem;
+  font-size: clamp(1rem, 0.9107142857142857rem + 0.4464285714285714vw, 1.125rem);
+  font-weight: var(--fw-600);
+  line-height: var(--lh-md);
+  text-align: start;
+  cursor: pointer;
+
+  &:hover{
+    color: var(--violet);
+  }
+}
+
+/* Media Queries */
+@media (min-width:48rem) {
+  body {
+    background-image: url('./assets/images/background-pattern-desktop.svg');
+  }
+
+  .faq-container {
+    padding: var(--spacing-500);
+  }
+
+  .faq-header {
+    line-height: var(--lh-lg);
+    margin-bottom: var(--spacing-400);
+  }
+}
+
+/* JavaScript related */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 150ms ease-in-out, opacity 150ms ease-in-out;
+  font-size: 1rem;
+  color: var(--purple-base);
+}
+
+article.is-open .faq-answer {
+  max-height: 1000px;
+  opacity: 1;
+  margin-top: var(--spacing-300);
+}
